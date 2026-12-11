@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOTARIO — Dossier de Présentation & Manuel d'Utilisation / العرض التقديمي ودليل الاستعمال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Controls Bar -->
+  <header class="controls-bar">
+    <div class="controls-brand title-font">
+      <img src="notario-logo.png" alt="" aria-hidden="true" width="38" height="38" style="object-fit: contain; flex-shrink: 0;" />
+      <span class="lang-ar">العرض التقديمي ودليل الاستعمال — منظومة NOTARIO</span>
+      <span class="lang-fr">Présentation & Manuel d'Utilisation — NOTARIO</span>
+    </div>
+
+    <div class="controls-actions">
+      <button type="button" class="ctrl-btn" id="btnLangAr" onclick="setLang('ar')">العربية</button>
+      <button type="button" class="ctrl-btn" id="btnLangFr" onclick="setLang('fr')">Français</button>
+      <span style="opacity:0.4;">|</span>
+      <button type="button" class="ctrl-btn" id="prevBtn" onclick="prevSlide()">
+        <span class="lang-ar">السابق →</span>
+        <span class="lang-fr">← Précédent</span>
+      </button>
+      <span class="slide-counter" id="counterLabel">1 / 14</span>
+      <button type="button" class="ctrl-btn" id="nextBtn" onclick="nextSlide()">
+        <span class="lang-ar">← التالي</span>
+        <span class="lang-fr">Suivant →</span>
+      </button>
+      <button type="button" class="ctrl-btn" id="viewModeBtn" onclick="toggleAllView()">
+        <span class="lang-ar">عرض الدليل الكامل</span>
+        <span class="lang-fr">Vue Manuel Complet</span>
+      </button>
+      <button type="button" class="ctrl-btn primary" onclick="window.print()">
+        <span class="lang-ar">طباعة / تصدير PDF</span>
+        <span class="lang-fr">Imprimer / Exporter PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="slide-pills" id="slidePills" aria-label="Navigation"></nav>
+
+  <main class="deck-container" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover-slide active" data-title-ar="1. الغلاف" data-title-fr="1. Couverture">
+      <div>
+        <img src="notario-logo.png" alt="NOTARIO" width="136" height="136" style="object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35)); margin: 0 auto 14px; display: block;" />
+        <div class="cover-republic">
+          <span class="lang-ar">الجمهورية الجزائرية الديمقراطية الشعبية</span>
+          <span class="lang-fr">RÉPUBLIQUE ALGÉRIENNE DÉMOCRATIQUE ET POPULAIRE</span>
+        </div>
+        <h1 class="cover-title">NOTARIO</h1>
+        <p class="cover-subtitle">
+          <span class="lang-ar">
+            منصة رقمية متكاملة ومؤمّنة لتسيير مكاتب التوثيق العمومي في الجزائر
+            <br />عرض تقديمي أمام اللجنة + دليل استعمال التطبيق + البنية المحلية المحمية
+          </span>
+          <span class="lang-fr">
+            Plateforme numérique administrative de gestion des Études Notariales en Algérie
+            <br />Dossier de soutenance + Manuel d'utilisation + Architecture locale sécurisée
+          </span>
+        </p>
+        <div class="cover-divider"></div>
+        <div class="cover-meta">
+          <div class="lang-ar">
+            <strong>النسخة الأولية الوظيفية (V1) :</strong> React.js (ES6+) • Vite • CSS قياسي • Supabase (PostgreSQL + Auth + Storage + RLS)<br />
+            <strong>البنية المستهدفة على خادم المكتب (Localhost / LAN) :</strong> React.js • Express.js • PostgreSQL • تشفير ونسخ احتياطي 3-2-1<br />
+            <strong>اللغات المدعومة :</strong> العربية (RTL) والفرنسية (LTR)
+          </div>
+          <div class="lang-fr">
+            <strong>Prototype fonctionnel actuel (V1) :</strong> React.js (ES6+) • Vite • CSS standard • Supabase (PostgreSQL + Auth + Storage + RLS)<br />
+            <strong>Architecture cible locale (Localhost / LAN) :</strong> React.js • Express.js • PostgreSQL • Chiffrement & Backup 3-2-1<br />
+            <strong>Interface bilingue :</strong> Français (LTR) et Arabe (RTL)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHO IS THE NOTARY -->
+    <section class="slide" data-title-ar="2. من هو الموثق؟" data-title-fr="2. Le Notaire (Loi 06-02)">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">أولاً: الإطار القانوني والمهني</span>
+              <span class="lang-fr">I. Cadre légal et professionnel</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">من هو الموثق في الجزائر وما هي طبيعة عمله؟</span>
+              <span class="lang-fr">Qui est le Notaire en Algérie et quel est son rôle ?</span>
+            </h2>
+          </div>
+          <span class="slide-badge">Loi n° 06-02 (20/02/2006)</span>
+        </div>
+        <div class="slide-body">
+          <p>
+            <span class="lang-ar">
+              وفقاً لأحكام <strong>القانون رقم 06-02 المتضمن تنظيم مهنة الموثق</strong> والمادة <strong>324 مكرر 1 من القانون المدني</strong>، يُعدّ الموثق <strong>ضابطاً عمومياً</strong> مفوضاً من السلطة العمومية لإضفاء الصبغة الرسمية على العقود، مما يمنحها قوة ثبوتية وتنفيذية لا يُطعن فيها إلا بالتزوير.
+            </span>
+            <span class="lang-fr">
+              Selon la <strong>Loi n° 06-02 portant organisation de la profession de notaire</strong> et l'art. <strong>324 bis 1 du Code civil</strong>, le Notaire est un <strong>officier public</strong> mandaté pour recevoir les actes auxquels la loi impose l'authenticité, leur conférant force probante et exécutoire.
+            </span>
+          </p>
+          <div class="grid-3">
+            <div class="box">
+              <h3><span class="lang-ar">1. تلقي وتحرير العقود</span><span class="lang-fr">1. Rédaction et réception</span></h3>
+              <ul class="lang-ar">
+                <li>البيوع العقارية، الهبات، والرهون.</li>
+                <li>الفريضة والتركات والوكالات.</li>
+                <li>عقود الملكية وعقود الزواج (النظام المالي).</li>
+                <li>التنويه بتلاوة النصوص الجبائية (المادة 29).</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Ventes immobilières, donations, hypothèques.</li>
+                <li>Successions (Fard) et procurations.</li>
+                <li>Actes de propriété et contrats de mariage.</li>
+                <li>Lecture des textes fiscaux (Art. 29).</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">2. التحقق وحفظ الأصول</span><span class="lang-fr">2. Vérification et conservation</span></h3>
+              <ul class="lang-ar">
+                <li>التحقق من هوية الأطراف، النسب، والأهلية.</li>
+                <li>مراقبة الدفاتر العقارية والشهادات السلبية.</li>
+                <li>مسك <strong>فهرس العقود (Répertoire)</strong> (المادة 37).</li>
+                <li>حفظ أصول العقود (Minutes) والأرشيف.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Identité, filiation et capacité des parties.</li>
+                <li>Contrôle du livret foncier et certificat négatif.</li>
+                <li>Tenue du <strong>Répertoire des actes</strong> (Art. 37).</li>
+                <li>Conservation des minutes et archives.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">3. الودائع والضرائب والشهر</span><span class="lang-fr">3. Dépôts Trésor & Formalités</span></h3>
+              <ul class="lang-ar">
+                <li>إمساك <strong>حساب الودائع لدى الخزينة</strong> (المادة 40).</li>
+                <li>تحصيل حقوق التسجيل (5%) والإشهار (1%).</li>
+                <li>إيداع العقود بالضرائب والمحافظة العقارية.</li>
+                <li>إدارة المواعيد واستقبال المتعاقدين.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Tenue du <strong>compte de dépôt Trésor</strong> (Art. 40).</li>
+                <li>Recouvrement enregistrement (5%) et publicité (1%).</li>
+                <li>Dépôt aux Impôts et Conservation Foncière.</li>
+                <li>Gestion des rendez-vous et réceptions.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote-note">
+            <span class="lang-ar"><strong>فريق العمل في المكتب :</strong> يتكون المكتب من <strong>الموثق الرئيسي</strong> (المسؤول القانوني الوحيد عن المصادقة)، و<strong>المساعدين / كتّاب التوثيق</strong> (تحضير الملفات والمسودات)، و<strong>السكرتارية</strong> (الاستقبال، المواعيد، ومسح الوثائق).</span>
+            <span class="lang-fr"><strong>Équipe de l'étude :</strong> Le Notaire titulaire (seul habilité à authentifier), les Assistants / Clercs de notaire (instruction et projets d'actes), et le Secrétariat (accueil, agenda, numérisation des pièces).</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>2 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: PROBLEMS -->
+    <section class="slide" data-title-ar="3. مشاكل العمل الحالي" data-title-fr="3. Problématique">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">ثانياً: تشخيص الإشكالية</span>
+              <span class="lang-fr">II. Analyse des besoins et difficultés</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">ما هي المشاكل اليومية في مكاتب التوثيق؟</span>
+              <span class="lang-fr">Quels problèmes rencontrent les études notariales au quotidien ?</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">الواقع الميداني</span><span class="lang-fr">Constat terrain</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box danger">
+              <h3><span class="lang-ar">1. تشتت ملفات Word والأخطاء المادية</span><span class="lang-fr">1. Fichiers Word dispersés & erreurs matérielles</span></h3>
+              <ul class="lang-ar">
+                <li>الاعتماد على ملفات Word المنسوخة يدوياً دون قاعدة بيانات موحدة.</li>
+                <li>إعادة إدخال بيانات نفس الزبون (الاسم، النسب، CNIB) في كل عقد.</li>
+                <li>أخطاء متكررة في كتابة المبالغ والتواريخ <strong>بالحروف</strong> (إلزامية وفق المادة 26).</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Dépendance à des centaines de fichiers Word sans base centralisée.</li>
+                <li>Ressaisie manuelle des identités et numéros de pièces d'identité.</li>
+                <li>Risque d'erreur sur les sommes et dates en toutes lettres (Art. 26).</li>
+              </ul>
+            </div>
+            <div class="box danger">
+              <h3><span class="lang-ar">2. ضياع تتبع الوثائق ومراحل العقد</span><span class="lang-fr">2. Perte de suivi des pièces et versions</span></h3>
+              <ul class="lang-ar">
+                <li>صعوبة معرفة الوثائق الناقصة في كل ملف (الشهادة السلبية، CAT-NAT، C20...).</li>
+                <li>تضارب مسودات العقود بين المساعد والموثق دون سجل واضح للإصدارات.</li>
+                <li>بطء متابعة مرحلة التسجيل بالضرائب والشهر العقاري.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Suivi difficile des pièces manquantes (Négatif, CAT-NAT, quitus C20).</li>
+                <li>Confusion entre versions successives d'un même brouillon d'acte.</li>
+                <li>Absence de traçabilité des formalités (Impôts / Conservation foncière).</li>
+              </ul>
+            </div>
+            <div class="box danger">
+              <h3><span class="lang-ar">3. مخاطر الصلاحيات والسر المهني</span><span class="lang-fr">3. Contrôle d'accès et secret professionnel</span></h3>
+              <ul class="lang-ar">
+                <li>غياب الفصل التقني بين مهام السكرتير والمساعد والموثق.</li>
+                <li>احتمال تعديل عقد تمت مراجعته أو حذف سجلات مهمة عن طريق الخطأ.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Absence de séparation stricte entre Secrétaire, Assistant et Notaire.</li>
+                <li>Risque d'écrasement d'un acte validé ou de suppression accidentelle.</li>
+              </ul>
+            </div>
+            <div class="box danger">
+              <h3><span class="lang-ar">4. صعوبة البرامج التقنية المعقدة</span><span class="lang-fr">4. Outils trop complexes pour les praticiens</span></h3>
+              <ul class="lang-ar">
+                <li>الواجهات الحديثة المزدحمة بالأيقونات تُربك الموثق غير المتمرس على الحاسوب.</li>
+                <li>الحاجة لبرنامج إداري رسمي هادئ وبسيط باللغتين العربية والفرنسية.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Les interfaces modernes chargées d'icônes perturbent les utilisateurs non-informaticiens.</li>
+                <li>Besoin d'un logiciel sobre, lisible et bilingue (Arabe / Français).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>3 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SOLUTION -->
+    <section class="slide" data-title-ar="4. الحل المقترح" data-title-fr="4. La solution NOTARIO">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">ثالثاً: أهداف المشروع</span>
+              <span class="lang-fr">III. Apport de NOTARIO</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">بماذا يفيد مشروع NOTARIO مكتب التوثيق؟</span>
+              <span class="lang-fr">Comment NOTARIO résout-il ces problématiques ?</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">حل عملي متكامل</span><span class="lang-fr">Solution complète</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box success">
+              <h3><span class="lang-ar">رقمنة منظمة ومطابقة للقانون 06-02</span><span class="lang-fr">Digitalisation conforme à la Loi 06-02</span></h3>
+              <ul class="lang-ar">
+                <li>تُحفظ بيانات الزبون مرة واحدة وتُحقن آلياً في أي ملف أو مشروع عقد.</li>
+                <li>قائمة فحص (Checklist) للوثائق الإلزامية لكل نوع عقد قبل المراجعة.</li>
+                <li>تحويل تلقائي للمبالغ والتواريخ إلى <strong>الحروف</strong> بالعربية والفرنسية.</li>
+                <li>إمكانية استيراد أي عقد جاهز فارغ للموثق وتحويله إلى قالب دائم.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Fiche client unique (Art. 29) injectée automatiquement dans les actes.</li>
+                <li>Liste de contrôle des pièces réglementaires par nature de dossier.</li>
+                <li>Conversion automatique des montants et dates en toutes lettres (Art. 26).</li>
+                <li>Importation de contrats vierges existants convertis en modèles réutilisables.</li>
+              </ul>
+            </div>
+            <div class="box success">
+              <h3><span class="lang-ar">واجهة رسمية سهلة لغير التقنيين</span><span class="lang-fr">Interface officielle accessible à tous</span></h3>
+              <ul class="lang-ar">
+                <li>أزرار نصية واضحة (<strong>فتح، معاينة، تعديل، طباعة، تحميل</strong>) دون أي رموز مبهمة.</li>
+                <li>شاشة رئيسية تعرض المهام الأساسية الأربعة بوضوح منذ اللحظة الأولى.</li>
+                <li>تبديل فوري بين <strong>العربية (RTL)</strong> بخطوط Amiri/Naskh و<strong>الفرنسية (LTR)</strong>.</li>
+                <li>فصل صارم للصلاحيات وحفظ تاريخي لكل إصدار وحالة.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Boutons libellés explicitement (<strong>Ouvrir, Aperçu, Modifier, Imprimer</strong>).</li>
+                <li>Page d'accueil orientée tâches courantes (« Que souhaitez-vous faire ? »).</li>
+                <li>Bascule instantanée Français (LTR) / Arabe (RTL) avec typographie formelle.</li>
+                <li>Habilitations par rôle et verrouillage strict des versions validées.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote-note">
+            <span class="lang-ar"><strong>حدود المسؤولية المهنية :</strong> يُنتج النظام <strong>مشاريع عقود (مسودات)</strong> فقط، ولا يحل بأي شكل محل المراجعة القانونية أو التلاوة أو التوقيع أو الختم الرسمي للموثق أو السجلات الورقية المؤشر عليها من رئيس المحكمة.</span>
+            <span class="lang-fr"><strong>Responsabilité notariale :</strong> NOTARIO génère exclusivement des <strong>projets d'actes (brouillons)</strong>. Il ne remplace ni l'examen juridique, ni l'authentification par le sceau du Notaire, ni les registres papier cotés et paraphés.</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>4 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: CURRENT PROTOTYPE V1 ARCHITECTURE -->
+    <section class="slide" data-title-ar="5. البنية الحالية (V1)" data-title-fr="5. Architecture V1 (Actuelle)">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">رابعاً: ما تم بناؤه فعلياً في النسخة الأولية</span>
+              <span class="lang-fr">IV. Implémentation actuelle vérifiée (V1)</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">البنية التقنية للنسخة الأولية الحالية وقاعدة البيانات</span>
+              <span class="lang-fr">Architecture du prototype V1 et modèle de données (13 tables)</span>
+            </h2>
+          </div>
+          <span class="slide-badge">React + Vite + Supabase</span>
+        </div>
+        <div class="slide-body">
+          <table class="pres-table">
+            <thead>
+              <tr>
+                <th><span class="lang-ar">المكوّن الفعلي</span><span class="lang-fr">Composant réel (V1)</span></th>
+                <th><span class="lang-ar">التقنيات والملفات</span><span class="lang-fr">Technologies & fichiers</span></th>
+                <th><span class="lang-ar">الوظيفة المنفذة</span><span class="lang-fr">Rôle vérifié</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Frontend (SPA)</strong></td>
+                <td>React.js 19 (ES6+), Vite 6, React Router 7, Lucide React, CSS قياسي</td>
+                <td><span class="lang-ar">واجهة ثنائية اللغة، محرك توليد العقود، معاينة وطباعة A4، وإدارة الصلاحيات.</span><span class="lang-fr">Interface bilingue FR/AR, moteur de rédaction d'actes, aperçu A4, contrôle d'accès.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Backend BaaS (V1)</strong></td>
+                <td>Supabase (PostgreSQL + Auth + Storage privé <code>notario-documents</code> + RLS)</td>
+                <td><span class="lang-ar">13 جدولاً علائقياً + مخطط <code>private</code> للتحقق من الصلاحيات + وضع تجريبي محلي منفصل.</span><span class="lang-fr">13 tables relationnelles + schéma <code>private</code> RLS + Mode Démonstration local isolé.</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="grid-2">
+            <div class="box">
+              <h3><span class="lang-ar">الجداول الـ 13 المنفذة في PostgreSQL</span><span class="lang-fr">Les 13 tables PostgreSQL en production</span></h3>
+              <p style="font-size: 13.5px;">
+                <code>profiles</code> • <code>role_permissions</code> • <code>clients</code> • <code>dossiers</code> • <code>dossier_clients</code> • <code>documents</code> • <code>act_templates</code> • <code>acts</code> • <code>act_versions</code> • <code>act_status_history</code> • <code>appointments</code> • <code>office_settings</code> • <code>activity_logs</code>
+              </p>
+            </div>
+            <div class="box gold">
+              <h3><span class="lang-ar">التحقق الأمني في النسخة الحالية</span><span class="lang-fr">Sécurité vérifiée sur la V1</span></h3>
+              <ul class="lang-ar">
+                <li>عدم تضمين مفتاح <code>service_role</code> في الواجهة نهائياً.</li>
+                <li>اجتياز فحص <strong>Supabase Security Advisors</strong> دون ثغرات في الجداول أو دوال RLS.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Aucune clé <code>service_role</code> exposée dans le code frontend.</li>
+                <li>Audit <strong>Supabase Security Advisors</strong> validé sans alerte sur les tables ni fonctions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>5 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TARGET ON-PREMISE / LOCALHOST ARCHITECTURE -->
+    <section class="slide" data-title-ar="6. المعمارية المحلية (Localhost)" data-title-fr="6. Architecture Locale Cible">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">خامساً: بنية التشغيل المستقل داخل المكتب (المقترحة للإنتاج)</span>
+              <span class="lang-fr">V. Architecture cible On-Premise / Localhost (Cabinet)</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">المعمارية المحلية المحمية: React + Express + PostgreSQL</span>
+              <span class="lang-fr">Architecture locale sécurisée sur les machines du cabinet</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">بنية مقترحة للتشغيل الميداني</span><span class="lang-fr">Architecture cible recommandée</span></span>
+        </div>
+        <div class="slide-body">
+          <p>
+            <span class="lang-ar">نظراً لحساسية العقود التوثيقية (السر المهني — القانون 06-02 و18-07)، تُقترح هذه البنية لتشغيل النظام محلياً على جهاز الخادم داخل المكتب (<strong>Localhost / LAN</strong>) دون إرسال ملفات المواطنين إلى السحابة، مع بقاء الواجهة نفسها في React:</span>
+            <span class="lang-fr">Pour garantir la souveraineté et le secret professionnel (Lois 06-02 et 18-07), l'architecture cible déploie l'application en circuit fermé sur le serveur de l'étude (<strong>Localhost / Réseau local LAN</strong>) sans dépendance Cloud obligatoire :</span>
+          </p>
+
+          <div class="arch-diagram">
+            <div class="arch-node">
+              <div class="arch-node-title">
+                <span class="lang-ar">1. أجهزة الفريق (React.js + HTTPS)</span>
+                <span class="lang-fr">1. Postes du cabinet (React.js)</span>
+              </div>
+              <p style="font-size:13.5px;">
+                <span class="lang-ar">الموثق، المساعد، والسكرتير يتصلون عبر المتصفح بالخادم المحلي عبر <strong>Nginx Reverse Proxy (TLS/HTTPS)</strong> مع قفل الجلسة التلقائي عند الخمول.</span>
+                <span class="lang-fr">Postes Notaire, Assistant et Secrétaire connectés au serveur local via <strong>Nginx HTTPS (TLS interne)</strong> avec verrouillage automatique de session.</span>
+              </p>
+            </div>
+            <div class="arch-arrow">⇄</div>
+            <div class="arch-node">
+              <div class="arch-node-title">
+                <span class="lang-ar">2. الخادم الخلفي (Node.js + Express)</span>
+                <span class="lang-fr">2. Backend API (Node + Express)</span>
+              </div>
+              <p style="font-size:13.5px;">
+                <span class="lang-ar">API محلي محمي على <code>localhost</code>: مصادقة (<code>Argon2/bcrypt</code> + JWT في Cookie <code>HttpOnly</code>)، فحص الصلاحيات (RBAC)، تحقق من المدخلات، وتشفير المرفقات بـ <strong>AES-256</strong>.</span>
+                <span class="lang-fr">API locale : hachage <code>Argon2/bcrypt</code>, cookies <code>HttpOnly</code>, middleware RBAC strict par rôle, validation, et chiffrement des pièces jointes (<strong>AES-256</strong>).</span>
+              </p>
+            </div>
+            <div class="arch-arrow">⇄</div>
+            <div class="arch-node gold-top">
+              <div class="arch-node-title">
+                <span class="lang-ar">3. قاعدة البيانات (PostgreSQL محلي)</span>
+                <span class="lang-fr">3. Base PostgreSQL locale</span>
+              </div>
+              <p style="font-size:13.5px;">
+                <span class="lang-ar">تعمل حصرياً على <code>127.0.0.1:5432</code> (غير مكشوفة للشبكة أو الإنترنت)، تحفظ نفس الجداول الـ 13، وتُشغّل على قرص مشفر (BitLocker / LUKS) مع جهاز <strong>UPS</strong>.</span>
+                <span class="lang-fr">Écoute uniquement sur <code>127.0.0.1:5432</code> (isolée du réseau), stocke les 13 tables sur disque chiffré (BitLocker / LUKS) protégé par onduleur <strong>UPS</strong>.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="quote-note">
+            <span class="lang-ar"><strong>ميزة التصميم المعياري الحالي :</strong> طبقة الخدمات لدينا (<code>src/services/dataService.js</code>) معزولة تماماً عن واجهة React، مما يجعل استبدال نداءات Supabase بنداءات <code>fetch()</code> نحو خادم <strong>Express + PostgreSQL</strong> المحلي سهلاً دون إعادة كتابة الصفحات.</span>
+            <span class="lang-fr"><strong>Avantage de notre conception :</strong> La couche <code>src/services/dataService.js</code> isole déjà les appels données de l'UI React ; le passage vers un backend <strong>Express + PostgreSQL</strong> local ne nécessite aucune réécriture des écrans.</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>6 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SECURITY & BACKUP 3-2-1 -->
+    <section class="slide" data-title-ar="7. الحماية والنسخ الاحتياطي" data-title-fr="7. Sécurité & Backup 3-2-1">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">سادساً: استمرارية العمل وحماية المعلومات</span>
+              <span class="lang-fr">VI. Sécurité locale & plan de sauvegarde (Backup)</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">كيف نضمن حماية البيانات واسترجاعها عند أي عطل؟</span>
+              <span class="lang-fr">Comment garantir l'intégrité des données en localhost ?</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">قاعدة النسخ 3-2-1</span><span class="lang-fr">Stratégie Backup 3-2-1</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box success">
+              <h3><span class="lang-ar">إجراءات حماية الخادم المحلي (Hardening)</span><span class="lang-fr">Sécurisation du poste serveur local</span></h3>
+              <ul class="lang-ar">
+                <li><strong>عزل الشبكة (Firewall):</strong> منفذ PostgreSQL مغلق خارجياً (<code>127.0.0.1</code> فقط)، واتصال الموظفين يمر حصراً عبر Express + HTTPS.</li>
+                <li><strong>تشفير القرص والملفات:</strong> تفعيل BitLocker/LUKS على القرص + تشفير ملفات PDF والهويات قبل حفظها لمنع قراءتها في حال سرقة الجهاز.</li>
+                <li><strong>مكافحة الاختراق والأعطال:</strong> تقييد محاولات الدخول الخاطئة، سجل تدقيق غير قابل للحذف (<code>activity_logs</code>)، وربط الجهاز ببطارية <strong>UPS</strong> لمنع تلف قاعدة البيانات عند انقطاع الكهرباء.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li><strong>Pare-feu strict :</strong> PostgreSQL lié à <code>127.0.0.1</code> uniquement ; seul Express y accède ; trafic LAN chiffré en TLS.</li>
+                <li><strong>Chiffrement au repos :</strong> BitLocker/LUKS sur le serveur + chiffrement AES-256 des pièces justificatives archivées.</li>
+                <li><strong>Protection électrique & audit :</strong> Onduleur (UPS) anti-coupure, limitation des tentatives de connexion et journal <code>activity_logs</code>.</li>
+              </ul>
+            </div>
+            <div class="box gold">
+              <h3><span class="lang-ar">استراتيجية النسخ الاحتياطي الآلي 3-2-1</span><span class="lang-fr">Stratégie automatique 3-2-1 anti-sinistre</span></h3>
+              <ul class="lang-ar">
+                <li><strong>مهمة آلية يومية (18:00):</strong> سكريبت مجدول ينفذ <code>pg_dump</code> + ضغط أرشيف الوثائق في حزمة واحدة مشفرة بكلمة سر (AES-256) ومؤرخة.</li>
+                <li><strong>3 نسخ في وسائط مختلفة:</strong>
+                  <br />① نسخة على القرص الداخلي للخادم (للاسترجاع السريع).
+                  <br />② نسخة على <strong>قرص خارجي / NAS</strong> بالمكتب بصلاحية قراءة فقط (للحماية من فيروسات الفدية Ransomware).
+                  <br />③ نسخة <strong>خارج المكتب مشفرة</strong> (قرص محمول لدى الموثق أو تخزين سحابي مشفر) للحماية من الحريق أو السرقة.</li>
+                <li><strong>اختبار الاسترجاع شهرياً:</strong> تجربة فك التشفير و<code>pg_restore</code> للتأكد من صلاحية النسخة.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li><strong>Tâche planifiée quotidienne (18h00) :</strong> <code>pg_dump</code> + archive des documents chiffrée (AES-256) et horodatée automatiquement.</li>
+                <li><strong>Règle 3-2-1 :</strong>
+                  <br />① Copie sur le serveur local (restauration rapide).
+                  <br />② Copie sur <strong>NAS / disque externe</strong> en lecture seule (protection anti-ransomware).
+                  <br />③ Copie <strong>hors site chiffrée</strong> (coffre du Notaire ou cloud chiffré zéro-connaissance) contre incendie ou vol.</li>
+                <li><strong>Test mensuel de restauration :</strong> vérification réelle via <code>pg_restore</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>7 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: USER MANUAL 1/3 -->
+    <section class="slide" data-title-ar="8. دليل الاستعمال (1/3)" data-title-fr="8. Manuel (1/3) : Connexion & Clients">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">سابعاً: كتيب استعمال التطبيق — الجزء الأول</span>
+              <span class="lang-fr">VII. Manuel d'utilisation — Partie 1/3</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">تسجيل الدخول، الشاشة الرئيسية، وإدارة الزبائن</span>
+              <span class="lang-fr">Connexion, Bureau du Notaire et Gestion des Clients</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">كتيب الاستعمال</span><span class="lang-fr">Guide Pratique</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="box">
+              <h3><span class="lang-ar">1. تسجيل الدخول واللغة</span><span class="lang-fr">1. Connexion & Langue</span></h3>
+              <ol class="lang-ar">
+                <li>افتح التطبيق واختر لغتك من الأعلى: <strong>العربية</strong> أو <strong>Français</strong> (ينقلب اتجاه الشاشة فوراً).</li>
+                <li>أدخل البريد الإلكتروني المهني وكلمة المرور واضغط <strong>تسجيل الدخول</strong>.</li>
+                <li>يظهر اسمك ودورك في الشريط العلوي مع زر <strong>تسجيل الخروج</strong> مباشرة.</li>
+              </ol>
+              <ol class="lang-fr">
+                <li>Sélectionnez la langue en haut : <strong>Français</strong> ou <strong>العربية</strong>.</li>
+                <li>Saisissez votre courriel professionnel et mot de passe puis cliquez sur <strong>Se connecter</strong>.</li>
+                <li>Votre nom, rôle et bouton <strong>Déconnexion</strong> restent visibles en permanence en haut.</li>
+              </ol>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">2. الشاشة الرئيسية للمكتب</span><span class="lang-fr">2. Bureau du Notaire</span></h3>
+              <ol class="lang-ar">
+                <li>تظهر 4 أزرار كبيرة في الأعلى: <strong>زبون جديد، ملف جديد، العقود، موعد جديد</strong>.</li>
+                <li>أسفلها يظهر شريط إحصائيات رسمي (إجمالي الزبائن، الملفات الجارية، قيد الانتظار، المشاريع، المواعيد).</li>
+                <li>للدخول لأي ملف حديث، اضغط زر <strong>فتح</strong> بجانبه.</li>
+              </ol>
+              <ol class="lang-fr">
+                <li>En haut, 4 boutons directs : <strong>Nouveau client, Nouveau dossier, Actes, Rendez-vous</strong>.</li>
+                <li>Sous les tâches, le bandeau affiche les chiffres clés du registre de l'étude.</li>
+                <li>Cliquez sur <strong>Ouvrir</strong> sur n'importe quel dossier récent pour l'instruire.</li>
+              </ol>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">3. إضافة ومراجعة الزبون</span><span class="lang-fr">3. Fiche Client (Art. 29)</span></h3>
+              <ol class="lang-ar">
+                <li>من قائمة <strong>الزبائن</strong> اضغط <strong>زبون جديد</strong>.</li>
+                <li>املأ بيانات المادة 29: اللقب، الاسم، تاريخ ومكان الميلاد، اسم الأب والأم، المهنة، الجنسية، الهاتف، رقم CNIB وجهة وتاريخ إصدارها.</li>
+                <li>اضغط <strong>حفظ</strong>؛ وبالضغط على <strong>فتح</strong> ترى تفاصيل الزبون وملفاته المرتبطة.</li>
+              </ol>
+              <ol class="lang-fr">
+                <li>Dans <strong>Clients</strong>, cliquez sur <strong>Nouveau client</strong>.</li>
+                <li>Renseignez l'identité complète (filiation, lieu de naissance, profession, CNIB et délivrance).</li>
+                <li>Cliquez sur <strong>Enregistrer</strong> ; le bouton <strong>Ouvrir</strong> affiche la fiche et ses dossiers liés.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>8 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: USER MANUAL 2/3 -->
+    <section class="slide" data-title-ar="9. دليل الاستعمال (2/3)" data-title-fr="9. Manuel (2/3) : Dossiers & Documents">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">ثامناً: كتيب استعمال التطبيق — الجزء الثاني</span>
+              <span class="lang-fr">VIII. Manuel d'utilisation — Partie 2/3</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">إدارة الملفات، فحص الوثائق المطلوبة، والأرشيف الرقمي</span>
+              <span class="lang-fr">Gestion des Dossiers, Pièces obligatoires et Documents</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">كتيب الاستعمال</span><span class="lang-fr">Guide Pratique</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box">
+              <h3><span class="lang-ar">خطوات فتح ومتابعة ملف توثيقي</span><span class="lang-fr">Ouvrir et instruire un dossier notarial</span></h3>
+              <ol class="lang-ar">
+                <li>ادخل إلى <strong>الملفات</strong> واضغط <strong>ملف جديد</strong>.</li>
+                <li>حدد: <strong>المرجع</strong>، <strong>نوع الملف</strong> (بيع عقاري، هبة، فريضة، وكالة، ملكية، زواج)، <strong>الموضوع</strong>، <strong>الزبائن المعنيين</strong> (يمكن تحديد أكثر من طرف)، و<strong>المكلف بالملف</strong>.</li>
+                <li>اضغط <strong>فتح</strong> على أي ملف لفتح نافذته الكاملة:
+                  <ul>
+                    <li>علّم على الوثائق المستلمة في <strong>قائمة مراقبة الوثائق (Checklist)</strong> فتُحفظ فوراً.</li>
+                    <li>تابع العقود المرتبطة أو اضغط <strong>إنشاء عقد لهذا الملف</strong> مباشرة.</li>
+                  </ul>
+                </li>
+              </ol>
+              <ol class="lang-fr">
+                <li>Allez dans <strong>Dossiers</strong> puis cliquez sur <strong>Nouveau dossier</strong>.</li>
+                <li>Saisissez la référence, le type (Vente, Donation, Succession, Procuration, Propriété, Mariage), les clients concernés et le collaborateur assigné.</li>
+                <li>Cliquez sur <strong>Ouvrir</strong> sur un dossier pour accéder à sa fiche complète :
+                  <ul>
+                    <li>Cochez les pièces reçues dans la <strong>Checklist réglementaire</strong> (sauvegarde immédiate).</li>
+                    <li>Consultez ou imprimez les actes liés, ou cliquez sur <strong>Créer un acte pour ce dossier</strong>.</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">إيداع الوثائق وتنظيم المواعيد</span><span class="lang-fr">Dépôt de pièces & Agenda des rendez-vous</span></h3>
+              <ol class="lang-ar">
+                <li>في قسم <strong>الوثائق</strong>، اضغط <strong>إيداع وثيقة</strong>، اختر الملف المرتبط، التصنيف (بطاقة هوية، دفتر عقاري، شهادة تعمير...) وارفع ملف PDF أو صورة.</li>
+                <li>يمكنك من الجدول الضغط على <strong>معاينة</strong> لعرض الملف داخل الشاشة أو <strong>تحميل</strong> لتنزيله.</li>
+                <li>في قسم <strong>المواعيد</strong>، اختر بين <strong>عرض القائمة</strong> أو <strong>عرض الرزنامة</strong> لبرمجة مواعيد التوقيع أو الاستشارة وتأكيدها أو إلغائها.</li>
+              </ol>
+              <ol class="lang-fr">
+                <li>Dans <strong>Documents</strong>, cliquez sur <strong>Déposer un document</strong>, sélectionnez le dossier, la catégorie (CNIB, Livret foncier, etc.) et le fichier PDF/image.</li>
+                <li>Utilisez les boutons <strong>Aperçu</strong> ou <strong>Télécharger</strong> directement depuis le tableau.</li>
+                <li>Dans <strong>Rendez-vous</strong>, basculez entre <strong>Vue liste</strong> et <strong>Vue calendrier</strong> pour planifier, confirmer ou annuler un rendez-vous.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>9 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: USER MANUAL 3/3 -->
+    <section class="slide" data-title-ar="10. دليل الاستعمال (3/3)" data-title-fr="10. Manuel (3/3) : Actes & Modèles">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">تاسعاً: كتيب استعمال التطبيق — الجزء الثالث</span>
+              <span class="lang-fr">IX. Manuel d'utilisation — Partie 3/3</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">تحرير مشاريع العقود، استخدام قوالبك الخاصة، والطباعة A4</span>
+              <span class="lang-fr">Rédiger un projet d'acte, importer ses modèles et exporter en PDF</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">كتيب الاستعمال</span><span class="lang-fr">Guide Pratique</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box">
+              <h3><span class="lang-ar">أ) إنشاء مشروع عقد خطوة بخطوة</span><span class="lang-fr">A) Créer un projet d'acte pas à pas</span></h3>
+              <ol class="lang-ar">
+                <li>من <strong>العقود التوثيقية</strong> اضغط <strong>مشروع عقد جديد</strong>.</li>
+                <li>اختر <strong>نوع العقد</strong> و<strong>النموذج</strong> و<strong>الملف المرتبط</strong> — سيستدعي التطبيق زبائن الملف تلقائياً وتحدد صفة كل طرف (بائع، مشتري، شاهد...).</li>
+                <li>املأ حقول النموذج (تعيين العقار، الدفتر العقاري، أصل الملكية، الثمن...) — يظهر لك تلقائياً <strong>المبلغ بالحروف</strong> والتقدير الاسترشادي للأتعاب والرسوم.</li>
+                <li>عدّل النص المولّد بحرية عند الحاجة واضغط <strong>حفظ المسودة</strong> (مع حفظ تلقائي أثناء الكتابة).</li>
+              </ol>
+              <ol class="lang-fr">
+                <li>Dans <strong>Actes notariaux</strong>, cliquez sur <strong>Nouveau projet d'acte</strong>.</li>
+                <li>Choisissez le type, le modèle et le dossier : les clients s'importent automatiquement avec leurs qualités juridiques (Vendeur, Acquéreur, Témoin...).</li>
+                <li>Remplissez les champs structurés : le <strong>montant en toutes lettres</strong> et l'estimation des frais (Décret 08-243) s'affichent en direct.</li>
+                <li>Ajustez le texte si nécessaire puis cliquez sur <strong>Enregistrer</strong> (sauvegarde automatique active).</li>
+              </ol>
+            </div>
+            <div class="box gold">
+              <h3><span class="lang-ar">ب) وضع عقدك الفارغ كقالب + الطباعة A4</span><span class="lang-fr">B) Importer un contrat vierge + Export A4 PDF</span></h3>
+              <ol class="lang-ar">
+                <li>في تبويب <strong>نماذج العقود</strong>، اضغط <strong>استيراد عقد جاهز فارغ (.txt)</strong> أو <strong>نموذج جديد</strong> وألصق عقدك من Word.</li>
+                <li>اضغط على أزرار الإدراج السريع (<code>+ اسم الموثق</code>، <code>+ الأطراف المتعاقدة</code>، <code>+ المبلغ بالحروف</code>) أو زر <strong>تحويل الفراغات (....) إلى حقول</strong> ثم احفظه ليُستخدم دائماً.</li>
+                <li>للطباعة: اضغط <strong>معاينة</strong> أو <strong>فتح</strong> ثم اختر <strong>إنشاء ملف PDF</strong> أو <strong>تحميل</strong> أو <strong>طباعة</strong> (صفحات A4 مرقمة بخط أميري الرسمي).</li>
+              </ol>
+              <ol class="lang-fr">
+                <li>Dans l'onglet <strong>Modèles d'actes</strong>, cliquez sur <strong>Importer un contrat prêt (.txt)</strong> ou collez votre modèle Word.</li>
+                <li>Insérez les champs dynamiques par un clic (<code>+ Comparants</code>, <code>+ Montant en lettres</code>) ou convertissez les pointillés (<code>....</code>) automatiquement.</li>
+                <li>Cliquez sur <strong>Aperçu</strong> puis <strong>Générer le PDF</strong>, <strong>Télécharger</strong> ou <strong>Imprimer</strong> (format A4 paginé).</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>10 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: LIFECYCLE & VERSIONS -->
+    <section class="slide" data-title-ar="11. دورة الحياة والفهرس" data-title-fr="11. Cycle de vie & Répertoire">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">عاشراً: المتابعة والتدقيق</span>
+              <span class="lang-fr">X. Suivi du cycle de vie et traçabilité</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">مراحل العقد الـ 7، سجل الإصدارات، والفهرس والخزينة</span>
+              <span class="lang-fr">Les 7 statuts, historique des versions et formalités post-acte</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">حماية النسخ المصادق عليها</span><span class="lang-fr">Verrouillage après validation</span></span>
+        </div>
+        <div class="slide-body">
+          <div class="flow-steps">
+            <div class="flow-step"><span class="lang-ar">1. مسودة</span><span class="lang-fr">1. Brouillon</span></div>
+            <div class="flow-step"><span class="lang-ar">2. قيد التحضير</span><span class="lang-fr">2. En préparation</span></div>
+            <div class="flow-step"><span class="lang-ar">3. انتظار الوثائق</span><span class="lang-fr">3. Attente pièces</span></div>
+            <div class="flow-step"><span class="lang-ar">4. قيد المراجعة</span><span class="lang-fr">4. Vérification</span></div>
+            <div class="flow-step"><span class="lang-ar">5. للتصحيح</span><span class="lang-fr">5. À corriger</span></div>
+            <div class="flow-step final"><span class="lang-ar">6. مصادق عليه</span><span class="lang-fr">6. Validé Notaire</span></div>
+            <div class="flow-step final"><span class="lang-ar">7. مؤرشف</span><span class="lang-fr">7. Archivé</span></div>
+          </div>
+          <div class="grid-2">
+            <div class="box">
+              <h3><span class="lang-ar">سجل الإصدارات ومنع التعديل الصامت</span><span class="lang-fr">Versions & intégrité des actes validés</span></h3>
+              <ul class="lang-ar">
+                <li>كل حفظ يدوي يولّد إصداراً جديداً (<code>v1, v2...</code>) باسم المسؤول والتاريخ وملخص التعديل.</li>
+                <li>يمكن معاينة أي نسخة قديمة أو استعادتها كمسودة.</li>
+                <li>بمجرد وصول العقد إلى <strong>مصادق عليه من الموثق</strong> أو <strong>مؤرشف</strong>، يُقفل النص تماماً لمنع أي تغيير صامت؛ وللتعديل يجب إنشاء «مراجعة جديدة».</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Chaque enregistrement crée une version numérotée (<code>v1, v2...</code>) avec auteur et résumé.</li>
+                <li>Consultation et restauration sécurisée des versions antérieures.</li>
+                <li>Dès qu'un acte est <strong>Validé par le notaire</strong> ou <strong>Archivé</strong>, il est verrouillé en lecture seule (aucun écrasement silencieux).</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">بطاقة الفهرس وحساب الودائع والشهر</span><span class="lang-fr">Répertoire, Trésor & Enregistrement</span></h3>
+              <ul class="lang-ar">
+                <li>من صفحة تفاصيل العقد (<strong>فتح</strong>)، يُسجّل المكتب <strong>رقم الفهرس (المادة 37)</strong> و<strong>مرجع حساب الودائع لدى الخزينة (المادة 40)</strong>.</li>
+                <li>تتبع حالة التسجيل: <em>غير مسجل ← مودع بالضرائب ← مسجل ← مودع بالمحافظة ← مشهر بالدفتر العقاري</em>.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Depuis la fiche d'acte (<strong>Ouvrir</strong>), saisie du <strong>N° Répertoire (Art. 37)</strong> et de la <strong>Réf. Compte Trésor (Art. 40)</strong>.</li>
+                <li>Suivi complet : <em>Non enregistré → Déposé Impôts → Enregistré → Déposé Conservation → Publié au Livre Foncier</em>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>11 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: ROLES & PERMISSIONS -->
+    <section class="slide" data-title-ar="12. الصلاحيات والأدوار" data-title-fr="12. Rôles & Habilitations">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">حادي عشر: التحكم في المستخدمين</span>
+              <span class="lang-fr">XI. Gouvernance du cabinet</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">صلاحيات كل حساب في المكتب (واجهة + قاعدة بيانات)</span>
+              <span class="lang-fr">Droits et responsabilités de chaque rôle</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">3 أدوار مفصولة</span><span class="lang-fr">3 Rôles distincts</span></span>
+        </div>
+        <div class="slide-body">
+          <table class="pres-table">
+            <thead>
+              <tr>
+                <th><span class="lang-ar">المهمة</span><span class="lang-fr">Action / Module</span></th>
+                <th><span class="lang-ar">الموثق (Notaire)</span><span class="lang-fr">Notaire</span></th>
+                <th><span class="lang-ar">المساعد (Assistant)</span><span class="lang-fr">Assistant</span></th>
+                <th><span class="lang-ar">السكرتير (Secrétaire)</span><span class="lang-fr">Secrétaire</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lang-ar">إضافة وتعديل الزبائن</span><span class="lang-fr">Ajouter / Modifier clients</span></td>
+                <td>✓</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td><span class="lang-ar">إنشاء وتعديل الملفات وقائمة الوثائق</span><span class="lang-fr">Créer / Modifier dossiers & Checklist</span></td>
+                <td>✓</td><td>✓</td><td><span class="lang-ar">قراءة فقط</span><span class="lang-fr">Lecture seule</span></td>
+              </tr>
+              <tr>
+                <td><span class="lang-ar">إيداع الوثائق (PDF / صور)</span><span class="lang-fr">Déposer documents</span></td>
+                <td>✓</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td><span class="lang-ar">تحرير مشاريع العقود والنماذج</span><span class="lang-fr">Rédiger projets d'actes & modèles</span></td>
+                <td>✓</td><td>✓</td><td><span class="lang-ar">معاينة وطباعة فقط</span><span class="lang-fr">Aperçu / Impression</span></td>
+              </tr>
+              <tr>
+                <td><strong><span class="lang-ar">المصادقة النهائية على العقد أو أرشفته</span><span class="lang-fr">Valider / Archiver un acte</span></strong></td>
+                <td><strong>✓ (<span class="lang-ar">حصري</span><span class="lang-fr">Exclusif</span>)</strong></td><td>✕</td><td>✕</td>
+              </tr>
+              <tr>
+                <td><span class="lang-ar">تسيير المواعيد</span><span class="lang-fr">Gérer les rendez-vous</span></td>
+                <td>✓</td><td>✓</td><td>✓</td>
+              </tr>
+              <tr>
+                <td><strong><span class="lang-ar">إدارة المستخدمين، معلومات المكتب، والحذف النهائي</span><span class="lang-fr">Utilisateurs, Paramètres étude & Suppression</span></strong></td>
+                <td><strong>✓ (<span class="lang-ar">حصري</span><span class="lang-fr">Exclusif</span>)</strong></td><td>✕</td><td>✕</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="quote-note">
+            <span class="lang-ar">تمت تجربة الدخول الفعلي لكل دور على قاعدة البيانات؛ وحاولنا الكتابة بغير صلاحية فرفضتها سياسات RLS فوراً (<code>403 Forbidden</code>). كما يُمنع أي حساب معلّق (<code>active = false</code>) من الدخول.</span>
+            <span class="lang-fr">Vérifié en conditions réelles : chaque compte se connecte avec ses propres droits et les écritures non autorisées sont bloquées au niveau PostgreSQL RLS (<code>403 Forbidden</code>).</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>12 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: FUTURE ROADMAP -->
+    <section class="slide" data-title-ar="13. التطوير المستقبلي" data-title-fr="13. Évolutions futures (V2)">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">ثاني عشر: الرؤية المستقبلية (V2)</span>
+              <span class="lang-fr">XII. Feuille de route (V2)</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">كيف سنطور مشروع NOTARIO مستقبلاً؟</span>
+              <span class="lang-fr">Perspectives d'évolution pour la version de production</span>
+            </h2>
+          </div>
+          <span class="slide-badge">Roadmap V2</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="box">
+              <h3><span class="lang-ar">1. الترحيل إلى الخادم المحلي</span><span class="lang-fr">1. Déploiement On-Premise</span></h3>
+              <ul class="lang-ar">
+                <li>إطلاق خادم <strong>Express.js + PostgreSQL</strong> على جهاز المكتب المحلي مع التشفير ونسخ 3-2-1.</li>
+                <li>تشغيل آمن عبر شبكة المكتب الداخلية دون الحاجة للإنترنت.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Déploiement du backend <strong>Express.js + PostgreSQL</strong> sur le serveur local du cabinet.</li>
+                <li>Fonctionnement 100% LAN avec chiffrement AES-256 et sauvegarde 3-2-1 automatisée.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">2. المحاسبة والفهرس الآلي</span><span class="lang-fr">2. Comptabilité & Répertoire auto</span></h3>
+              <ul class="lang-ar">
+                <li>دفتر محاسبة الزبائن وسجل الودائع التفصيلي بالخزينة مع طباعة وصولات الدفع.</li>
+                <li>ترقيم تسلسلي سنوي تلقائي لـ <strong>سجل الفهرس</strong> + تنبيهات الآجال الضريبية (30 يوماً).</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Grand livre par dossier (dépôts Trésor, quittances Impôts, honoraires) et reçus clients.</li>
+                <li>Numérotation séquentielle annuelle du Répertoire + alertes délais d'enregistrement (30 j).</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3><span class="lang-ar">3. قوالب الشركات وملفات Word</span><span class="lang-fr">3. Sociétés & Export .docx</span></h3>
+              <ul class="lang-ar">
+                <li>إضافة قوالب الشركات التجارية (<code>SARL, EURL, SPA</code>)، الشهادات التوثيقية، والإيجار التجاري.</li>
+                <li>بطاقة «شخص معنوي / شركة» ودعم استيراد وتصدير <code>.docx</code> مباشرة.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Modèles sociétés (<code>SARL, EURL, SPA</code>), attestations après Fard et baux commerciaux.</li>
+                <li>Fiches clients « Personne morale » et import/export natif Microsoft Word (<code>.docx</code>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>13 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: CONCLUSION -->
+    <section class="slide" data-title-ar="14. الخاتمة" data-title-fr="14. Conclusion">
+      <div>
+        <div class="slide-top">
+          <div>
+            <div class="slide-kicker">
+              <span class="lang-ar">ختام العرض</span>
+              <span class="lang-fr">Conclusion</span>
+            </div>
+            <h2 class="slide-title">
+              <span class="lang-ar">الخلاصة والتنويه القانوني</span>
+              <span class="lang-fr">Synthèse et responsabilité déontologique</span>
+            </h2>
+          </div>
+          <span class="slide-badge"><span class="lang-ar">المناقشة والأسئلة</span><span class="lang-fr">Questions & Échanges</span></span>
+        </div>
+        <div class="slide-body" style="justify-content: center;">
+          <div class="grid-2">
+            <div class="box success">
+              <h3><span class="lang-ar">خلاصة الإنجاز</span><span class="lang-fr">Bilan du prototype réalisé</span></h3>
+              <ul class="lang-ar">
+                <li>نظام عملي متكامل ومختبر يعالج احتياجات مكاتب التوثيق الجزائرية بدقة.</li>
+                <li>واجهة رسمية واضحة وسهلة حتى لغير المتخصصين، ثنائية اللغة بالكامل (عربي/فرنسي).</li>
+                <li>قابلية واضحة للتوسع إلى بنية <strong>React + Express + PostgreSQL محلية</strong> بأعلى معايير الأمان والنسخ الاحتياطي.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>Prototype fonctionnel complet adapté aux usages réels des études notariales algériennes.</li>
+                <li>Interface institutionnelle accessible, bilingue FR/AR, avec contrôle strict des habilitations.</li>
+                <li>Architecture prête pour évoluer vers un serveur local <strong>React + Express + PostgreSQL</strong> chiffré et sauvegardé (3-2-1).</li>
+              </ul>
+            </div>
+            <div class="box gold">
+              <h3><span class="lang-ar">التنويه القانوني</span><span class="lang-fr">Rappel juridique</span></h3>
+              <ul class="lang-ar">
+                <li>يمثل NOTARIO أداة تحضيرية وتنظيمية لمسودات العقود ومتابعة الملفات.</li>
+                <li>تبقى الصبغة الرسمية والسلطة التوثيقية بيد <strong>الموثق</strong> وحده عبر القراءة، التوقيع، الختم، والسجلات الورقية المرقمة والمؤشر عليها من رئيس المحكمة.</li>
+              </ul>
+              <ul class="lang-fr">
+                <li>NOTARIO est un outil d'assistance administrative et rédactionnelle pour les projets d'actes.</li>
+                <li>L'authenticité relève exclusivement du <strong>Notaire</strong> (lecture, signature, sceau officiel et registres papier cotés et paraphés).</li>
+              </ul>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 20px; padding: 18px; background-color: var(--navy-dark); color: var(--white); border-bottom: 4px solid var(--gold);">
+            <h3 style="font-size: 26px; color: #FFFFFF; margin-bottom: 6px;">
+              <span class="lang-ar">شكراً لحسن إصغائكم — السادة الأساتذة والحضور الكرام</span>
+              <span class="lang-fr">Merci de votre attention — Mesdames et Messieurs les membres du jury</span>
+            </h3>
+            <p style="font-size: 15.5px; color: #DECBA5;">
+              <span class="lang-ar">يسعدنا الآن عرض التطبيق عملياً والإجابة عن أسئلتكم وملاحظاتكم</span>
+              <span class="lang-fr">Nous sommes prêts pour la démonstration en direct et vos questions</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>NOTARIO</span>
+        <span>14 / 14</span>
+      </div>
+    </section>
+
+  </main>
+<script src="script.js"></script>
+
+</body>
+</html>
